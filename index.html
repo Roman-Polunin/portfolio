@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Роман Полунин | Аналитик данных | BI-разработчик</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f6f9fe;
+            color: #121826;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #0B2F5E, #1E4A76);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1f3a5f;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #0f2c48;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #1f4a7a;
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #1f4a7a;
+            color: #1f4a7a;
+        }
+
+        .btn-outline:hover {
+            background: #1f4a7a;
+            color: white;
+        }
+
+        .btn:hover {
+            background-color: #0b3557;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .hero {
+            padding: 70px 0 60px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-badge {
+            background: #e2edfc;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1a4972;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            color: #0a1c30;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(120deg, #dceaff, #ffffff);
+            padding: 0 8px;
+            display: inline-block;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #2a405e;
+            max-width: 560px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 0.9;
+            background: linear-gradient(145deg, #e2ebf6, #edf3fa);
+            border-radius: 40% 60% 50% 50%;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 32px;
+            object-fit: cover;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #e6edf6;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+            text-align: center;
+            letter-spacing: -0.01em;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #2f5a8c;
+            margin: 16px auto 0;
+            border-radius: 4px;
+        }
+
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: stretch;
+        }
+
+        .about-text {
+            flex: 1.5;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: #1f2f44;
+            margin-bottom: 20px;
+        }
+
+        .skills {
+            flex: 1;
+            background: #ffffffea;
+            border-radius: 32px;
+            padding: 28px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.03);
+            border: 1px solid #eaf0fc;
+        }
+
+        .skills h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #ecf3fe;
+            padding: 8px 18px;
+            border-radius: 40px;
+            margin: 6px 8px 6px 0;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #1f4172;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.05);
+            border: 1px solid #eef2fc;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.12);
+            border-color: #c9dbfc;
+        }
+
+        .project-img {
+            background: #eef4fe;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 500;
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .project-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2e6396;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: #364a6e;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            background: #ffffff;
+            border-radius: 48px;
+            padding: 48px 40px;
+            margin-top: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+            border: 1px solid #eaf0f8;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 24px 0;
+            font-size: 1rem;
+            word-break: break-word;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #cfddee;
+            border-radius: 28px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: white;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2f5a8c;
+            box-shadow: 0 0 0 3px rgba(47,90,140,0.1);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: #1f4a7a;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background: #0e3a5f;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0 32px;
+            color: #5b6e8c;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 860px) {
+            .container {
+                padding: 0 24px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .navbar {
+                flex-direction: column;
+            }
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 40px 0;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .contact-wrapper {
+                padding: 32px 24px;
+            }
+        }
+        @media (max-width: 550px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">Портфолио</div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#projects">Опыт</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <a href="#contact" class="btn btn-outline" style="padding: 8px 24px;">Связаться</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section id="home">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">📊 BI Analyst | Data Analyst | Data Engineer</div>
+                    <h1>Роман Полунин<br><span class="hero-highlight">Аналитик данных</span></h1>
+                    <p class="hero-desc">Превращаю сырые данные в бизнес-решения. Power BI, Tableau, SQL, Python, ETL, построение витрин и систем аналитики с нуля.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn">Кейсы и опыт →</a>
+                        <a href="#contact" class="btn btn-outline">Написать в Telegram</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="photo_av.jpg" alt="Роман Полунин, аналитик данных" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'avatar-symbol\' style=\'font-size: 5rem; padding: 20px;\'>📊<br><span style=\'font-size: 0.9rem;\'>Фото</span></div>'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container section">
+            <h2 class="section-title">Об аналитике</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>Полунин Роман Борисович</strong> — аналитик данных с 7-летним опытом. Строю системы аналитики с нуля, разрабатываю дашборды в Power BI, Tableau, Yandex DataLens, Superset, Redash. Работаю с PostgreSQL, Clickhouse, Oracle, MsSQL, Airflow, Python (Pandas, Jupyter).</p>
+                    <p>Создал полноценную аналитику для сети ресторанов (ETL, OLAP-кубы R-keeper, визуализация). В АО «Синергия» разрабатываю BI-отчётность и автоматизирую процессы. В «ГПМ Дата» настраивал мониторинг DAG-ов Airflow, ad-hoc аналитику и дашборды.</p>
+                    <p>🏠 Проживаю: Симферополь. Готов к переезду (Москва, Санкт-Петербург) и командировкам. Работаю удалённо на полную ставку.</p>
+                    <p>📚 Магистр информатики и вычислительной техники (КФУ). Постоянно учусь: курс Т-Банк по анализу данных, Python Developer от Skillfactory.</p>
+                </div>
+                <div class="skills">
+                    <h3>⚙️ Технологический стек</h3>
+                    <div>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Yandex DataLens</span>
+                        <span class="skill-tag">Superset / Redash</span>
+                        <span class="skill-tag">Metabase</span>
+                        <span class="skill-tag">PostgreSQL / Clickhouse</span>
+                        <span class="skill-tag">Oracle / MS SQL</span>
+                        <span class="skill-tag">Python (Pandas, Airflow)</span>
+                        <span class="skill-tag">VBA / Excel (high level)</span>
+                        <span class="skill-tag">Git / Jira / Confluence</span>
+                        <span class="skill-tag">Яндекс.Метрика / GA</span>
+                        <span class="skill-tag">ETL, витрины данных</span>
+                        <span class="skill-tag">API / DBeaver</span>
+                    </div>
+                    <h3 style="margin-top: 28px;">🗣️ Языки</h3>
+                    <div>
+                        <span class="skill-tag">Русский — родной</span>
+                        <span class="skill-tag">Английский — B1</span>
+                        <span class="skill-tag">Украинский — C2</span>
+                        <span class="skill-tag">Испанский — A1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container section">
+            <h2 class="section-title">Ключевой опыт и проекты</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">🏢📊</div>
+                    <div class="project-info">
+                        <div class="project-category">АО «Синергия» | 2023 — н.в.</div>
+                        <h3>BI-отчетность & дашборды</h3>
+                        <p>Разработка сложных отчетов в Power BI, Superset. Интеграция с PostgreSQL, Clickhouse, Oracle. Автоматизация выгрузок, Python-скрипты, мониторинг метрик.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">📡📈</div>
+                    <div class="project-info">
+                        <div class="project-category">ООО "ГПМ Дата" | 2021–2023</div>
+                        <h3>Airflow & визуализация</h3>
+                        <p>Настройка DAG-ов, обработка данных на Python, ad-hoc аналитика, создание дашбордов в Redash и Power BI. Работа с Яндекс.Метрикой, Firebase, MsSQL.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">🍔📐</div>
+                    <div class="project-info">
+                        <div class="project-category">ЕТТИ (сеть ресторанов) | 2021–2022</div>
+                        <h3>Аналитика с нуля</h3>
+                        <p>Создал полную систему аналитики для сети фастфуда: сбор данных с R-keeper (OLAP-кубы), ETL на Python в PostgreSQL, дашборды Power BI, Tableau, VBA автоматизация.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">🧠📐</div>
+                    <div class="project-info">
+                        <div class="project-category">Ad-hoc аналитика & Витрины</div>
+                        <h3>Сложные SQL-запросы</h3>
+                        <p>Построение витрин данных, оптимизация запросов. Опыт работы с DBeaver, Jupyter, создание прогнозных моделей и аналитических исследований.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container section">
+            <h2 class="section-title">Контакты и связь</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>📬 Свяжитесь со мной</h3>
+                    <p>Открыт для предложений о сотрудничестве, full-time удалённой работе или релокации. Быстро отвечаю в Telegram.</p>
+                    <div class="contact-detail">
+                        <span style="font-size: 1.5rem;">📞</span> <span>+7 (978) 352-18-84</span>
+                    </div>
+                    <div class="contact-detail">
+                        <span style="font-size: 1.5rem;">✉️</span> <span>r_polunin@mail.ru</span>
+                    </div>
+                    <div class="contact-detail">
+                        <span style="font-size: 1.5rem;">💬</span> <span>Telegram: <strong>@Roman_Polunin_2</strong></span>
+                    </div>
+                    <div class="contact-detail">
+                        <span style="font-size: 1.5rem;">🌐</span> <span><a href="https://t.me/Roman_Polunin_2" target="_blank" style="color:#1f4a7a;">t.me/Roman_Polunin_2</a></span>
+                    </div>
+                    <div class="contact-detail">
+                        <span style="font-size: 1.5rem;">📌</span> <span>Республика Крым, г. Симферополь</span>
+                    </div>
+                    <div style="margin-top: 28px;">
+                        <a href="https://t.me/Roman_Polunin_2" target="_blank" class="btn" style="background:#1f4a7a; padding: 10px 24px;">📲 Написать в Telegram</a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="feedbackForm" action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email для ответа" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" id="message" placeholder="Тема: предложение о работе, аналитика, консультация..." required></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn">Отправить сообщение</button>
+                        <p id="formStatus" style="margin-top: 16px; font-size: 0.85rem; text-align: center;"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 Роман Полунин — Аналитик данных. 7+ лет в BI, SQL, Python, ETL. Всегда открыт для новых вызовов.</p>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        const navLinks = document.querySelectorAll('.nav-links a, .btn-outline[href="#contact"], .btn[href="#projects"], .btn[href="#contact"]');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId && targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+        
+        const heroTelegramBtn = document.querySelector('.hero-buttons .btn-outline');
+        if(heroTelegramBtn && heroTelegramBtn.innerText.includes('Telegram')) {
+            heroTelegramBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open('https://t.me/Roman_Polunin_2', '_blank');
+            });
+        }
+        
+        const contactTelegramBtn = document.querySelector('.contact-info .btn');
+        if(contactTelegramBtn && contactTelegramBtn.innerText.includes('Telegram')) {
+            contactTelegramBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open('https://t.me/Roman_Polunin_2', '_blank');
+            });
+        }
+        
+        const form = document.getElementById('feedbackForm');
+        const statusDiv = document.getElementById('formStatus');
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            let isValid = true;
+            if (!nameInput.value.trim()) {
+                isValid = false;
+                nameInput.style.borderColor = '#d9534f';
+                statusDiv.textContent = '❌ Укажите ваше имя';
+                statusDiv.style.color = '#d9534f';
+                setTimeout(() => statusDiv.textContent = '', 2500);
+            } else if (!emailInput.value.trim() || !emailInput.value.includes('@')) {
+                isValid = false;
+                emailInput.style.borderColor = '#d9534f';
+                statusDiv.textContent = '❌ Введите корректный email';
+                statusDiv.style.color = '#d9534f';
+                setTimeout(() => statusDiv.textContent = '', 2500);
+            } else if (!messageInput.value.trim()) {
+                isValid = false;
+                messageInput.style.borderColor = '#d9534f';
+                statusDiv.textContent = '❌ Напишите ваше сообщение';
+                statusDiv.style.color = '#d9534f';
+                setTimeout(() => statusDiv.textContent = '', 2500);
+            } else {
+                nameInput.style.borderColor = '#cfddee';
+                emailInput.style.borderColor = '#cfddee';
+                messageInput.style.borderColor = '#cfddee';
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отправка...';
+                statusDiv.style.color = '#2a5c3e';
+                statusDiv.textContent = '⏳ Отправляю запрос...';
+                
+                setTimeout(() => {
+                    statusDiv.innerHTML = '✅ Сообщение получено! Роман свяжется с вами в ближайшее время.';
+                    statusDiv.style.color = '#1f7b4d';
+                    form.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Отправить сообщение';
+                    setTimeout(() => {
+                        if(statusDiv.innerHTML.includes('получено')) statusDiv.textContent = '';
+                    }, 4500);
+                }, 1000);
+            }
+            
+            if(!isValid) {
+                setTimeout(() => {
+                    nameInput.style.borderColor = '#cfddee';
+                    emailInput.style.borderColor = '#cfddee';
+                    messageInput.style.borderColor = '#cfddee';
+                }, 2000);
+            }
+        });
+        
+        const inputs = [document.getElementById('name'), document.getElementById('email'), document.getElementById('message')];
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.style.borderColor = '#cfddee';
+                if(statusDiv.textContent.includes('❌')) statusDiv.textContent = '';
+            });
+        });
+        
+        const headerContactBtn = document.querySelector('.navbar .btn-outline');
+        if(headerContactBtn && headerContactBtn.getAttribute('href') === '#contact') {
+            headerContactBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        
+        const heroMainBtn = document.querySelector('.hero-buttons .btn:first-child');
+        if(heroMainBtn && heroMainBtn.innerText.includes('Кейсы')) {
+            heroMainBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    })();
+</script>
+</body>
+</html>
